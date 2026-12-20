@@ -1,0 +1,68 @@
+import { test, expect } from '@playwright/test'
+
+test('register, reload, role guard, logout, invalid login, and remembered session', async ({ page, browser, baseURL }) => {
+  const email = `browser-${Date.now()}@example.com`
+  const password = 'Browser-test-password-472!'
+  // No unrelated images or third-party analytics are needed for authentication tests.
+  await page.route('https://**', route => route.abort())
+  await page.goto('/admin')
+  await expect(page).toHaveURL(/\/login$/)
+  await page.getByRole('button', { name: 'Create an account', exact: true }).click()
+  await page.getByLabel('Email address').fill(email)
+  await page.getByLabel('Full name').fill('Browser Test User')
+  await page.getByLabel('Password', { exact: true }).fill(password)
+  await page.getByRole('button', { name: 'Create account', exact: true }).click()
+  await expect(page).toHaveURL(/\/overview$/)
+  await expect(page.getByRole('heading', { name: 'Welcome, Browser' })).toBeVisible()
+  await expect(page.getByLabel('Account role')).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Admin overview', exact: true })).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Welcome, Browser' })).toBeVisible()
+  await page.goto('/admin')
+  await expect(page).toHaveURL(/\/overview$/)
+  await page.getByRole('button', { name: 'Log out', exact: true }).click()
+  await expect(page).toHaveURL(/\/login$/)
+  await page.goto('/overview')
+  await expect(page).toHaveURL(/\/login$/)
+  await page.getByLabel('Email address').fill(email)
+  await page.getByLabel('Password', { exact: true }).fill('incorrect-password')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Email or password is incorrect.')
+  await page.getByLabel('Password', { exact: true }).fill(password)
+  await page.getByLabel('Remember me').check()
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await expect(page).toHaveURL(/\/overview$/)
+  const cookies = await page.context().cookies()
+  const session = cookies.find(cookie => cookie.name === 'tracenet_session')
+  expect(session?.httpOnly).toBe(true)
+  expect(session?.expires).toBeGreaterThan(Date.now() / 1000)
+  expect(await page.evaluate(() => document.cookie)).not.toContain('tracenet_session')
+  expect(await page.evaluate(() => localStorage.length)).toBe(0)
+  // Open a fresh browser context with the persisted cookie, as on a later visit.
+  const nextContext = await browser.newContext({ baseURL, storageState: await page.context().storageState() })
+  try {
+    const nextPage = await nextContext.newPage()
+    await nextPage.goto('/overview')
+    await expect(nextPage.getByRole('heading', { name: 'Welcome, Browser' })).toBeVisible()
+    await nextPage.getByRole('button', { name: 'Log out', exact: true }).click()
+    await page.reload()
+    await expect(page).toHaveURL(/\/login$/)
+  } finally {
+    await nextContext.close()
+  }
+})
+
+test('Admin login redirects to its dashboard and allows the user-list API', async ({ page }) => {
+  test.skip(!process.env.E2E_ADMIN_EMAIL || !process.env.E2E_ADMIN_PASSWORD, 'Set credentials for an Admin seeded in the test database.')
+  await page.goto('/login')
+  await page.getByLabel('Email address').fill(process.env.E2E_ADMIN_EMAIL)
+  await page.getByLabel('Password', { exact: true }).fill(process.env.E2E_ADMIN_PASSWORD)
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await expect(page).toHaveURL(/\/admin$/)
+  await expect(page.getByRole('button', { name: 'Admin overview', exact: true })).toBeVisible()
+  expect((await page.request.get('/api/users')).status()).toBe(200)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Campus overview' })).toBeVisible()
+  await page.getByRole('button', { name: 'Log out', exact: true }).click()
+  await expect(page).toHaveURL(/\/login$/)
+})

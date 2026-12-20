@@ -1,0 +1,10 @@
+{
+  "watch": [
+    "src",
+    ".env",
+    "tsconfig.json"
+  ],
+  "ext": "ts,json,env",
+  "signal": "SIGTERM",
+  "exec": "tsx src/server.ts"
+}

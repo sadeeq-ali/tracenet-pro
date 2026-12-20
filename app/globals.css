@@ -1,13 +1,17 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 @import './tracenet.css';
+
+:root {
+  --font-geist-sans: 'Geist Variable';
+  --font-geist-mono: 'Geist Mono Variable';
+}
 
 @theme inline {
   --font-sans: var(--font-geist-sans), Geist, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
 }
-
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 
