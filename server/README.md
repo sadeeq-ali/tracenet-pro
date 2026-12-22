@@ -45,7 +45,7 @@ Implementation references: [Express error handling](https://expressjs.com/en/gui
 
 ## Where to start reading
 
-Start with `src/server.ts` and follow its numbered comments. `express()` creates the application, `app.use()` adds a step for handling requests, and `app.listen()` starts the server on your chosen port.
+Start with `src/server.ts`: it creates Express, adds middleware, registers routes, calls `await connectDB()`, and starts listening with `app.listen()`. Database connection, startup indexes, default categories, and startup error handling live in `src/config/database.ts`. The `connectDB()` function prepares these before the API starts; the admin seed uses the connection-only `connectDatabase()` function. Safe shutdown is handled separately in `src/utils/shutdown.ts`. `express()` creates the application, `app.use()` adds a step for handling requests, and `app.listen()` starts the server on your chosen port.
 
 Express uses Node's HTTP server internally. We do not need to import `node:http` or create that server ourselves. Some projects separate the Express setup into `app.ts` for testing, but this project keeps it in `server.ts` to make the flow easier to follow.
 

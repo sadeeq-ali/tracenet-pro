@@ -8,6 +8,8 @@ test('register, reload, role guard, logout, invalid login, and remembered sessio
   await page.goto('/admin')
   await expect(page).toHaveURL(/\/login$/)
   await page.getByRole('button', { name: 'Create an account', exact: true }).click()
+  await expect(page).toHaveURL(/\/register$/)
+  await expect(page.getByRole('heading', { name: 'Create your account', exact: true })).toBeVisible()
   await page.getByLabel('Email address').fill(email)
   await page.getByLabel('Full name').fill('Browser Test User')
   await page.getByLabel('Password', { exact: true }).fill(password)
