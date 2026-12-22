@@ -40,7 +40,7 @@ const pointSchema = new Schema({
 }, { _id: false, strict: 'throw' });
 
 export const locationSchema = new Schema({
-  campus: { type: String, trim: true, default: 'KUST', required: true, maxlength: 120 },
+  campus: { type: String, trim: true, default: 'Campus', required: true, maxlength: 120 },
   name: { type: String, trim: true, required: true, maxlength: 160 },
   area: { type: String, trim: true, maxlength: 160 },
   details: { type: String, trim: true, maxlength: 1000 },

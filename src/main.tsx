@@ -15,7 +15,7 @@ function App() {
       <AuthProvider>
         <Routes>
           {['/login', '/register'].map(path => <Route key={path} path={path} element={<GuestRoute><TraceNetApp /></GuestRoute>} />)}
-          {['/overview', '/items', '/items/:id', '/items/:id/edit', '/matches', '/reports', '/claims', '/messages', '/recovery', '/notifications', '/settings', '/report/lost', '/report/found'].map(path => <Route key={path} path={path} element={<ProtectedRoute><TraceNetApp /></ProtectedRoute>} />)}
+          {['/overview', '/items', '/items/:id', '/items/:id/edit', '/matches', '/reports', '/claims', '/messages', '/recovery', '/notifications', '/settings', '/report', '/report/lost', '/report/found'].map(path => <Route key={path} path={path} element={<ProtectedRoute><TraceNetApp /></ProtectedRoute>} />)}
           <Route path="/items/details" element={<Navigate to="/items" replace />} />
           <Route path="/admin/*" element={<ProtectedRoute adminOnly><TraceNetApp /></ProtectedRoute>} />
           <Route path="*" element={<TraceNetApp />} />

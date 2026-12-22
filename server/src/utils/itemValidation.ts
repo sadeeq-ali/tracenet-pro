@@ -36,7 +36,7 @@ export function itemInput(body: unknown, updating = false) {
     const location = objectInput(input.location, ['name', 'campus', 'area', 'details']);
     output.location = {
       name: text(location.name, 'Location', 1, 160),
-      campus: text(location.campus ?? 'KUST', 'Campus', 1, 120),
+      campus: text(location.campus ?? 'Campus', 'Campus', 1, 120),
       area: text(location.area ?? '', 'Area', 0, 160),
       details: text(location.details ?? '', 'Location details', 0, 1000),
     };

@@ -41,3 +41,14 @@
 .upload-preview > span > button { position: absolute; top: 4px; right: 4px; background: white; border: 0; border-radius: 50%; padding: 3px; cursor: pointer; }
 .browse-actions { flex-wrap: wrap; }
 .pagination button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Use the supplied brand artwork consistently in every logo placement. */
+.brand-logo-image{display:block;width:44px;height:44px;flex-shrink:0;object-fit:contain;border-radius:9px}
+.sidebar-collapsed .brand-logo-image{width:34px;height:34px}
+
+.report-type-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px}
+.report-type-option{padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.report-type-option>svg{color:var(--blue)}
+.report-type-option h2{font-size:20px;font-weight:600}
+.report-type-option p{color:var(--muted);flex:1}
+@media(max-width:600px){.report-type-options{grid-template-columns:1fr}}

@@ -29,5 +29,5 @@ export function useApiData<T>(path: string, revision = 0) {
   return { data, error, loading }
 }
 
-export const reportLocations = ['KUST Central Library', 'Institute of Computing', 'Main Cafeteria', 'University Auditorium', 'Computer Laboratory', 'Sports Ground', 'University Hostel', 'Main Gate']
+export const reportLocations = ['Central Library', 'Institute of Computing', 'Main Cafeteria', 'University Auditorium', 'Computer Laboratory', 'Sports Ground', 'University Hostel', 'Main Gate']
 export const reportStatuses = ['Active', 'Matched', 'Claimed', 'Recovered', 'Closed', 'Archived']
